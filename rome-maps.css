@@ -1,0 +1,91 @@
+.rome-route {
+  margin: 24px 0;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid #ddd3bf;
+  border-radius: 16px;
+  background: #fffdf7;
+}
+.rome-route h3 { margin: 0 0 12px; }
+.rome-map-frame { position: relative; }
+.rome-map {
+  height: clamp(300px, 43vw, 490px);
+  isolation: isolate;
+  border-radius: 10px;
+  background: #eeefea;
+}
+.rome-map-frame:fullscreen { background: #eeefea; }
+.rome-map-frame:fullscreen .rome-map { height: 100%; border-radius: 0; }
+.rome-map-frame.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #eeefea;
+}
+.rome-map-frame.is-expanded .rome-map { height: 100%; border-radius: 0; }
+.rome-map-expand {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  background: white;
+  color: #26382d;
+  border: 1px solid #a8aea6;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font: inherit;
+  cursor: pointer;
+}
+.rome-pin {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #242d29;
+  border: 2px solid #252d29;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #26382d45;
+  font-size: 12px;
+  font-weight: 750;
+}
+.rome-pin.is-optional { color: #85531d; border-color: #85531d; border-style: dashed; }
+.rome-map .rome-stop-label { font-weight: 700; }
+.rome-map .leaflet-tile-pane { filter: saturate(.74) contrast(.89) brightness(1.10); }
+.rome-map .leaflet-tooltip { pointer-events: none; }
+.rome-route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0;
+  font-size: .87rem;
+}
+.rome-route-legend span::before {
+  display: inline-block;
+  width: 19px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px dotted #29342e;
+  content: "";
+}
+.rome-route-legend .transfer::before { border-top: 3px dashed #315d86; }
+.rome-route-legend .optional::before {
+  width: 12px;
+  height: 12px;
+  border: 2px dashed #85531d;
+  border-radius: 50%;
+}
+.rome-route-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid #e2dacb;
+  padding: 9px 0;
+  margin: 0;
+}
+.rome-route-metrics div + div { border-left: 1px solid #e2dacb; padding-left: 14px; }
+.rome-route-metrics dt, .rome-route-note { font-size: .88rem; }
+.rome-route-metrics dd { margin: 0; font-size: 1.2rem; font-weight: 750; }
+.rome-route-note { margin: 8px 0; }
+.rome-route details ol { columns: 2; padding-inline-start: 23px; }
+.rome-route details li { break-inside: avoid; }
+@media (max-width: 580px) {
+  .rome-route details ol { columns: 1; }
+  .rome-map .rome-stop-label { display: none; }
+}
