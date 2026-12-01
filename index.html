@@ -115,34 +115,34 @@ main { width: min(1150px, calc(100% - 168px)); }
 }
 .trip-hero-action:hover { background: #5f2319; }
 .trip-hero-action:focus-visible { outline: 3px solid #772e20; outline-offset: 4px; }
-.trip-hero-photo { position: relative; min-height: 300px; margin: 0; background: #633e32; }
-.trip-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.trip-hero-photo figcaption {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: #211712;
-  color: #fff9ed;
-  font-size: 11px;
+.trip-hero-photo {
+  align-self: center;
+  margin: 0;
+  padding: 18px clamp(18px, 3vw, 48px) 18px 0;
 }
-.trip-hero-photo a { color: inherit; }
+.trip-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d7bb91;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px #633e3226;
+}
 .date-scale.is-over-hero { visibility: hidden; }
 @media (max-width: 720px) {
   .trip-hero { grid-template-columns: 1fr; }
-  .trip-hero-photo { min-height: clamp(220px, 57vw, 390px); }
+  .trip-hero-copy { padding-bottom: 20px; }
+  .trip-hero-photo { padding: 0 14px 22px; }
 }
 </style><header class="trip-hero">
   <div class="trip-hero-copy">
     <p class="trip-hero-family">The Srinivasans and the Georges family</p>
-    <h1>Salute, Roma!</h1>
-    <p class="trip-hero-intro">Here’s to ancient wonders, gelato stops, and long dinners together.</p>
+    <h1>Salute, Italia!</h1>
+    <p class="trip-hero-intro">From Rome to Venice, with train rides, Tuscan hills, and plenty of gelato along the way.</p>
     <a class="trip-hero-action" href="#d0">Explore our first day in Rome <span aria-hidden="true">→</span></a>
   </div>
   <figure class="trip-hero-photo">
-    <img src="rome-at-sunset.webp" alt="Rome’s Colosseum at sunset" width="1680" height="1120" fetchpriority="high">
-    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Colosseum_at_sunset-Rome.JPG">Gilbert Bochenek</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · cropped to fit</figcaption>
+    <img src="italy-postcards.webp" alt="Italian travel collage with Rome’s Colosseum, Venice’s Grand Canal, Florence’s Duomo, the Tuscan countryside, a red train, gelato, margherita pizza, and aged cheese" width="1536" height="1024" fetchpriority="high">
   </figure>
 </header><nav aria-label="Trip navigation"><a href="#home">Home</a><a href="#d0">Apr 3</a><a href="#d1">Apr 4</a><a href="#d2">Apr 5</a><a href="#d3">Apr 6</a><a href="#d4">Apr 7</a><a href="#d5">Apr 8</a><a href="#d6">Apr 9</a><a href="#d7">Apr 10</a><a href="#d8">Apr 11</a><a href="#next">Destinations</a><a href="#book">Bookings</a></nav>
 <aside class="date-scale" id="date-scale" aria-label="Itinerary dates" hidden>
