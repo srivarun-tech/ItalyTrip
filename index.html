@@ -120,13 +120,67 @@ main { width: min(1150px, calc(100% - 168px)); }
   margin: 0;
   padding: 18px clamp(18px, 3vw, 48px) 18px 0;
 }
-.trip-hero-photo img {
+.postcard-board {
+  position: relative;
+  isolation: isolate;
+}
+.postcard-board img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid #d7bb91;
   border-radius: 8px;
   box-shadow: 0 15px 35px #633e3226;
+}
+.postcard-link {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  padding: clamp(3px, .7vw, 10px);
+  border: 2px solid transparent;
+  border-radius: 5px;
+  color: #fffdf6;
+  text-decoration: none;
+}
+.postcard-link span {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #3d261e;
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .18s, transform .18s;
+}
+.postcard-link:is(:hover, :focus-visible) {
+  z-index: 1;
+  outline: none;
+  border-color: #fff7dd;
+  box-shadow: inset 0 0 0 2px #813822, 0 2px 9px #31251c80;
+  background: #fff4d529;
+}
+.postcard-link:is(:hover, :focus-visible) span {
+  transform: translateY(-3px);
+  background: #772e20;
+}
+.trip-hero-photo figcaption {
+  margin-top: 10px;
+  color: #70432f;
+  font-size: .87rem;
+}
+.postcard-target { scroll-margin-top: 92px; }
+.postcard-target:target {
+  outline: 2px solid #ae6347;
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard-link span { transition: none; }
+  .postcard-link:is(:hover, :focus-visible) span { transform: none; }
 }
 .date-scale.is-over-hero { visibility: hidden; }
 @media (max-width: 720px) {
@@ -142,7 +196,18 @@ main { width: min(1150px, calc(100% - 168px)); }
     <a class="trip-hero-action" href="#d0">Explore our first day in Rome <span aria-hidden="true">→</span></a>
   </div>
   <figure class="trip-hero-photo">
-    <img src="italy-postcards.webp" alt="Italian travel collage with Rome’s Colosseum, Venice’s Grand Canal, Florence’s Duomo, the Tuscan countryside, a red train, gelato, margherita pizza, and aged cheese" width="1536" height="1024" fetchpriority="high">
+    <div class="postcard-board">
+      <img src="italy-postcards.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <a class="postcard-link" style="--x: 3%; --y: 4%; --w: 49%; --h: 29%" href="#d1" aria-label="Rome, April 4"><span>Rome</span></a>
+      <a class="postcard-link" style="--x: 56%; --y: 4%; --w: 41%; --h: 30%" href="#d7" aria-label="Venice, April 10"><span>Venice</span></a>
+      <a class="postcard-link" style="--x: 30%; --y: 38%; --w: 37%; --h: 27%" href="#d3" aria-label="Florence, April 6"><span>Florence</span></a>
+      <a class="postcard-link" style="--x: 72%; --y: 42%; --w: 25%; --h: 23%" href="#rome-train" aria-label="Train to Florence, April 5"><span>Train</span></a>
+      <a class="postcard-link" style="--x: 3%; --y: 58%; --w: 25%; --h: 34%" href="#d5" aria-label="Tuscan countryside, April 8"><span>Tuscany</span></a>
+      <a class="postcard-link" style="--x: 43%; --y: 72%; --w: 18%; --h: 25%" href="#rome-gelato" aria-label="Gelato at Piazza Navona, April 3"><span>Gelato</span></a>
+      <a class="postcard-link" style="--x: 65%; --y: 74%; --w: 20%; --h: 22%" href="#rome-dinner" aria-label="Pizza inspiration and dinner near Piazza Navona, April 3"><span>Pizza</span></a>
+      <a class="postcard-link" style="--x: 85%; --y: 69%; --w: 13%; --h: 18%" href="#rome-market" aria-label="Cheese at the optional Campagna Amica market, April 4"><span>Cheese</span></a>
+    </div>
+    <figcaption>Choose a postcard to jump to that part of the trip.</figcaption>
   </figure>
 </header><nav aria-label="Trip navigation"><a href="#home">Home</a><a href="#d0">Apr 3</a><a href="#d1">Apr 4</a><a href="#d2">Apr 5</a><a href="#d3">Apr 6</a><a href="#d4">Apr 7</a><a href="#d5">Apr 8</a><a href="#d6">Apr 9</a><a href="#d7">Apr 10</a><a href="#d8">Apr 11</a><a href="#next">Destinations</a><a href="#book">Bookings</a></nav>
 <aside class="date-scale" id="date-scale" aria-label="Itinerary dates" hidden>
@@ -167,7 +232,7 @@ main { width: min(1150px, calc(100% - 168px)); }
 <li><span class="schedule-time">16:00–16:30</span><span class="schedule-activity">Taxi to the Pantheon</span></li>
 <li><span class="schedule-time">16:30–17:15</span><span class="schedule-activity">Explore the Pantheon</span></li>
 <li><span class="schedule-time">17:15–17:30</span><span class="schedule-activity">Walk to Piazza Navona</span></li>
-<li><span class="schedule-time">17:30–18:30</span><span class="schedule-activity">Piazza Navona, gelato and photos</span></li>
+<li id="rome-gelato" class="postcard-target" tabindex="-1"><span class="schedule-time">17:30–18:30</span><span class="schedule-activity">Piazza Navona, gelato and photos</span></li>
 <li><span class="schedule-time">18:30–19:45</span><span class="schedule-activity">Dinner near Piazza Navona</span></li>
 <li><span class="schedule-time"><time datetime="20:00">20:00</time></span><span class="schedule-activity">Return to the accommodation</span></li>
 </ol></details>
@@ -195,7 +260,8 @@ main { width: min(1150px, calc(100% - 168px)); }
 
 <div class="cards"><article class="card"><div class="visual" data-wiki="Pantheon,_Rome" data-query="Pantheon Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Pantheon%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">16:30–17:15</div><h3>Pantheon</h3><p class="overview">An ancient Roman temple later converted into a church, best known for its vast dome and open oculus.</p><p class="fact"><b>Did you know?</b> The concrete dome is about 43 metres wide.</p><p><b>Look out for:</b> Look for Agrippa’s inscription and the oculus. Saturday Mass may limit interior access.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pantheon%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Pantheon%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a><a href="https://www.turismoroma.it/en/places/pantheon" target="_blank" rel="noopener">Official site ↗</a></div></div></article>
   <article class="card"><div class="visual" data-wiki="Piazza_Navona" data-query="Piazza Navona Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Piazza%20Navona%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">17:30–18:30</div><h3>Piazza Navona</h3><p class="overview">A long Baroque square laid out over an ancient Roman stadium.</p><p class="fact"><b>Did you know?</b> The piazza follows the outline of Emperor Domitian’s ancient stadium.</p><p><b>Look out for:</b> Find Bernini’s Fountain of the Four Rivers and the church of Sant’Agnese in Agone.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20Navona%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Piazza%20Navona%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a><a href="https://www.turismoroma.it/en/node/31551" target="_blank" rel="noopener">Official site ↗</a></div></div></article></div>
-<h3>Dinner near Piazza Navona · 18:30–19:45</h3>
+<h3 id="rome-dinner" class="postcard-target" tabindex="-1">Dinner near Piazza Navona · 18:30–19:45</h3>
+<p>Pizza is an option if we feel like a casual first dinner.</p>
 <div class="cards"><div class="card pad"><b>Tre Scalini</b><p>Piazza Navona · terrace dining and chocolate tartufo.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Tre%20Scalini%20Piazza%20Navona%20Rome" target="_blank" rel="noopener">Location &amp; reviews ↗</a> · <a href="https://www.trescalini.it/" target="_blank" rel="noopener">Restaurant site ↗</a></div>
   <div class="card pad"><b>Osteria da Fortunata</b><p>Corso del Rinascimento 17 · handmade pasta.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Osteria%20da%20Fortunata%20Corso%20del%20Rinascimento%2017%20Rome" target="_blank" rel="noopener">Location &amp; reviews ↗</a> · <a href="https://osteriadafortunata.it/en/contacts/" target="_blank" rel="noopener">Restaurant site ↗</a></div>
   <div class="card pad"><b>Cul de Sac</b><p>Piazza di Pasquino 73 · wine bar with Roman dishes.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cul%20de%20Sac%20Piazza%20di%20Pasquino%2073%20Rome" target="_blank" rel="noopener">Location &amp; reviews ↗</a> · <a href="https://www.enotecaculdesacroma.it/" target="_blank" rel="noopener">Restaurant site ↗</a></div></div>
@@ -260,7 +326,7 @@ main { width: min(1150px, calc(100% - 168px)); }
       </div>
     </div>
   </article>
-  <article class="card"><div class="visual" data-wiki="" data-query="Mercato Campagna Amica Circo Massimo Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">Lunch alternative · optional</div><h3>Campagna Amica market</h3><p class="overview">A farmers’ market near Circus Maximus selling produce and specialties from local growers.</p><p class="fact"><b>Did you know?</b> Regional farmers sell directly to residents.</p><p><b>Look out for:</b> Check market hours before setting out. Pick up lunch here if the rooftop is skipped and there is time to return for the 13:45 rest break.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a></div></div></article>
+  <article id="rome-market" class="card postcard-target" tabindex="-1"><div class="visual" data-wiki="" data-query="Mercato Campagna Amica Circo Massimo Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">Lunch alternative · optional</div><h3>Campagna Amica market</h3><p class="overview">A farmers’ market near Circus Maximus selling produce and specialties from local growers.</p><p class="fact"><b>Did you know?</b> Regional farmers sell directly to residents.</p><p><b>Look out for:</b> Check market hours before setting out. Pick up lunch here if the rooftop is skipped and there is time to return for the 13:45 rest break.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Mercato%20Campagna%20Amica%20Circo%20Massimo%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a></div></div></article>
   <article class="card"><div class="visual" data-wiki="Spanish_Steps" data-query="Spanish Steps Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Spanish%20Steps%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">16:15–16:45</div><h3>Spanish Steps</h3><p class="overview">A landmark staircase linking Piazza di Spagna with the Trinità dei Monti church above.</p><p class="fact"><b>Did you know?</b> The 18th-century steps connect Piazza di Spagna with Trinità dei Monti.</p><p><b>Look out for:</b> Look for the boat-shaped Barcaccia fountain at the foot of the steps.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spanish%20Steps%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Spanish%20Steps%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a><a href="https://www.turismoroma.it/en/places/piazza-di-spagna" target="_blank" rel="noopener">Official site ↗</a></div></div></article>
   <article class="card"><div class="visual" data-wiki="Trevi_Fountain" data-query="Trevi Fountain Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Trevi%20Fountain%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">17:00–17:45</div><h3>Trevi Fountain</h3><p class="overview">A monumental Baroque fountain built into the façade of a palace, with sculptures celebrating the power of water.</p><p class="fact"><b>Did you know?</b> Oceanus stands between two horses representing the moods of the sea.</p><p><b>Look out for:</b> Toss a coin, take a family photo and try gelato. Basin access rules may change.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Trevi%20Fountain%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Trevi%20Fountain%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a><a href="https://www.turismoroma.it/en/places/trevi-fountain" target="_blank" rel="noopener">Official site ↗</a></div></div></article>
   <article class="card"><div class="visual" data-wiki="Trastevere" data-query="Piazza Santa Maria in Trastevere Rome"><div class="pad"><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Piazza%20Santa%20Maria%20in%20Trastevere%20Rome" target="_blank" rel="noopener">View local photographs ↗</a></div></div><div class="pad"><div class="tag">18:15–19:00</div><h3>Trastevere</h3><p class="overview">A neighborhood across the Tiber with cobbled lanes, neighborhood squares and traditional trattorias.</p><p class="fact"><b>Did you know?</b> Trastevere means across the Tiber.</p><p><b>Look out for:</b> Explore Via della Lungaretta, the basilica mosaics and Via del Moro.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20Santa%20Maria%20in%20Trastevere%20Rome" target="_blank" rel="noopener">Map ↗</a><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=Piazza%20Santa%20Maria%20in%20Trastevere%20Rome" target="_blank" rel="noopener">Photo gallery ↗</a></div></div></article>
@@ -277,7 +343,7 @@ main { width: min(1150px, calc(100% - 168px)); }
 <li><span class="schedule-time"><time datetime="11:30">11:30</time></span><span class="schedule-activity">Lunch in Borgo Pio</span></li>
 <li><span class="schedule-time"><time datetime="12:30">12:30</time></span><span class="schedule-activity">Collect luggage</span></li>
 <li><span class="schedule-time"><time datetime="13:45">13:45</time></span><span class="schedule-activity">Roma Termini</span></li>
-<li><span class="schedule-time"><time datetime="14:30">14:30</time></span><span class="schedule-activity">Target train to Florence</span></li>
+<li id="rome-train" class="postcard-target" tabindex="-1"><span class="schedule-time"><time datetime="14:30">14:30</time></span><span class="schedule-activity">Target train to Florence</span></li>
 <li><span class="schedule-time"><time datetime="16:00">16:00</time></span><span class="schedule-activity">Florence arrival</span></li>
 <li><span class="schedule-time"><time datetime="17:00">17:00</time></span><span class="schedule-activity">Pick up rental cars</span></li>
 <li><span class="schedule-time"><time datetime="18:30">18:30</time></span><span class="schedule-activity">Arrive at the vineyard</span></li>
@@ -347,7 +413,10 @@ function selectItineraryDate(index, jump = false) {
 }
 
 function selectDateFromHash() {
-  const index = dateStops.findIndex(stop => stop.hash === location.hash);
+  const target = document.getElementById(location.hash.slice(1));
+  const schedule = target?.closest('.quick-schedule');
+  if (schedule) schedule.open = true;
+  const index = dateSections.indexOf(target?.closest('main section'));
   if (index >= 0) selectItineraryDate(index);
 }
 
