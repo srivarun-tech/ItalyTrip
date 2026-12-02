@@ -188,6 +188,8 @@ main { width: min(1150px, calc(100% - 168px)); }
   .trip-hero-copy { padding-bottom: 20px; }
   .trip-hero-photo { padding: 0 14px 22px; }
 }
+nav[aria-label="Trip navigation"] a[aria-current="location"] { background: #fffdf7; color: #26382d; border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style><header class="trip-hero">
   <div class="trip-hero-copy">
     <p class="trip-hero-family">The Srinivasans and the Georges family</p>
@@ -409,7 +411,7 @@ function selectItineraryDate(index, jump = false) {
     if (position === index) item.setAttribute('aria-current', 'date');
     else item.removeAttribute('aria-current');
   });
-  if (jump) dateSections[index].scrollIntoView({ block: 'start' });
+  if (jump) dateSections[index].scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 function selectDateFromHash() {
@@ -442,4 +444,43 @@ const heroVisibility = new IntersectionObserver(([entry]) => {
   dateScale.classList.toggle('is-over-hero', entry.isIntersecting);
 });
 heroVisibility.observe(document.querySelector('.trip-hero'));
+/* Keep both navigation controls synchronized with manual page scrolling. */
+const tripNav = document.querySelector('nav[aria-label="Trip navigation"]');
+const tripLinks = Array.from(tripNav.querySelectorAll('a[href^="#"]'));
+const tripSections = tripLinks.map(link => document.getElementById(link.hash.slice(1)));
+let scrollFrame = 0;
+let activeNavIndex = -1;
+function syncScrollNavigation() {
+  scrollFrame = 0;
+  const threshold = tripNav.getBoundingClientRect().bottom + 24;
+  let active = 0;
+  tripSections.forEach((section, i) => {
+    if (section && section.getBoundingClientRect().top <= threshold) active = i;
+  });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) active = tripSections.length - 1;
+  const dateIndex = dateSections.indexOf(tripSections[active]);
+  if (dateIndex >= 0) selectItineraryDate(dateIndex);
+  if (active !== activeNavIndex) {
+    activeNavIndex = active;
+    tripLinks.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    const link = tripLinks[active];
+    const bounds = link.getBoundingClientRect();
+    const navBounds = tripNav.getBoundingClientRect();
+    if (bounds.left < navBounds.left || bounds.right > navBounds.right) {
+      tripNav.scrollTo({left: tripNav.scrollLeft + bounds.left - navBounds.left - (tripNav.clientWidth - bounds.width) / 2, behavior: 'auto'});
+    }
+  }
+}
+function queueScrollNavigation() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(syncScrollNavigation);
+}
+window.addEventListener('scroll', queueScrollNavigation, {passive: true});
+window.addEventListener('resize', queueScrollNavigation);
+window.addEventListener('load', queueScrollNavigation);
+if ('ResizeObserver' in window) new ResizeObserver(queueScrollNavigation).observe(document.querySelector('main'));
+queueScrollNavigation();
+
 </script></html>
